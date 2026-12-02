@@ -10,6 +10,8 @@ OUTPUT = Path("/output/entry.txt")
 
 
 def main() -> None:
+    if not 1 <= len(LINE) <= 200:
+        raise ValueError("entry line must be 1-200 characters")
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(LINE, encoding="utf-8")
 
